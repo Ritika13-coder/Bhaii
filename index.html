@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To My Dear Brother 🤍</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* HEADING SCREEN */
+    .intro {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1e293b, #020617);
+      color: #fde68a;
+      font-size: 3rem;
+      font-weight: 600;
+      z-index: 10;
+      animation: fadeOut 2.5s ease forwards;
+      animation-delay: 2s;
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    /* CARD */
+    .card {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* ENVELOPE */
+    .envelope {
+      width: 90%;
+      max-width: 520px;
+      height: 88vh;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cover {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      border-radius: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+      transition: opacity 0.6s ease;
+    }
+
+    .cover button {
+      padding: 16px 40px;
+      border: none;
+      border-radius: 40px;
+      background: #fff;
+      color: #9a3412;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .cover button:hover { transform: scale(1.05); }
+
+    /* LETTER */
+    .letter {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(270deg,#fff4cc,#ffe28a,#fff4cc);
+      background-size:600% 600%;
+      border-radius: 24px;
+      padding: 50px 40px;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      opacity: 0;
+      transform: translateY(40px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: bgFlow 12s ease infinite;
+    }
+
+    @keyframes bgFlow {
+      0% { background-position:0% 50%; }
+      50% { background-position:100% 50%; }
+      100% { background-position:0% 50%; }
+    }
+
+    .envelope.open .letter {
+      opacity: 1;
+      transform: translateY(0);
+      transition: transform 1.2s ease, opacity 1.2s ease;
+    }
+
+    .envelope.open .cover {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .letter-content {
+      width: 100%;
+      max-width: 520px;
+      height: 100%;
+      background: white;
+      padding: 50px 40px;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(255,200,100,0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: glow 4s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%,100%{ box-shadow:0 0 40px rgba(255,200,100,.35); }
+      50% { box-shadow:0 0 70px rgba(255,200,100,.6); }
+    }
+
+    .letter-content h2{ text-align:center; margin-bottom:30px; }
+    .letter-content p{ margin-bottom:20px; opacity:0; transform:translateY(15px); animation:reveal 0.8s ease forwards; }
+    .letter-content p:nth-child(2){ animation-delay:0.5s; }
+    .letter-content p:nth-child(3){ animation-delay:1.2s; }
+    .letter-content p:nth-child(4){ animation-delay:2s; }
+    .letter-content p:nth-child(5){ animation-delay:2.8s; }
+    .letter-content p:nth-child(6){ animation-delay:3.5s; }
+
+    @keyframes reveal { to { opacity:1; transform:translateY(0); } }
+
+    /* HEARTS */
+    .heart { position: absolute; bottom:-30px; color:#fb7185; font-size:18px; animation:floatUp linear infinite; }
+    @keyframes floatUp { from{transform:translateY(0);opacity:1;} to{transform:translateY(-120vh);opacity:0;} }
+  </style>
+</head>
+<body>
+
+  <div class="intro">To My Dear Brother 🤍</div>
+
+  <div class="card">
+    <div class="envelope" id="env">
+      <div class="cover">
+        <button onclick="openLetter()">Open 🤍</button>
+      </div>
+
+      <div class="letter">
+        <div class="letter-content">
+          <h2>Tu rutha mat kar mujhse…</h2>
+          <p>Tu hi toh hai jisse main bina soche sab keh sakti hoon,<br>jiske saamne mujhe strong banne ka natak nahi karna padta.</p>
+          <p>Agar tu bhi khamosh ho gaya,<br>toh bata — main apni baatein kis se kahungi?</p>
+          <p>Galti ho toh saza de de,<br>par doori mat bana.</p>
+          <p>Tera yun chup rehna mujhe andar tak tod deta hai.</p>
+          <p>Apni pyari si behen ko maaf kar do, Dhruvaa 🤍</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="song">
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function openLetter() {
+      const env = document.getElementById('env');
+      const song = document.getElementById('song');
+      env.classList.add('open');
+      song.play();
+    }
+
+    function createHeart() {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.innerHTML = '❤️';
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (Math.random() * 14 + 12) + 'px';
+      h.style.filter = `blur(${Math.random()*2}px)`;
+      h.style.animationDuration = (Math.random() * 4 + 5) + 's';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 9000);
+    }
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
